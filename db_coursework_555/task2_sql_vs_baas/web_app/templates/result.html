@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Результаты демо: {{ mode }}</h1>
+
+<a href="/" class="btn btn-secondary mb-3">← Назад</a>
+
+{% if error %}
+<div class="alert alert-danger">
+    <strong>Ошибка:</strong> {{ error }}
+</div>
+{% else %}
+    {% if home %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="mb-0">Дом</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>ID:</strong> {{ home.id }}</p>
+            {% if home.name %}
+            <p><strong>Название:</strong> {{ home.name }}</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if devices %}
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="mb-0">Устройства</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Серийный номер</th>
+                        <th>Тип</th>
+                        <th>Состояние</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for device in devices %}
+                    <tr>
+                        <td>{{ device[0] }}</td>
+                        <td>{{ device[1] }}</td>
+                        <td>{{ device[2] }}</td>
+                        <td>{{ device[3] }}</td>
+                        <td>{{ device[4] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if events %}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">События</h5>
+        </div>
+        <div class="card-body">
+            {% if mode == "SQL" %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Тип события</th>
+                        <th>Данные</th>
+                        <th>Время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event[0] }}</td>
+                        <td><code>{{ event[1] }}</code></td>
+                        <td>{{ event[2] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <ul class="list-group">
+                {% for event in events %}
+                <li class="list-group-item">
+                    <strong>{{ event.get('eventType', 'N/A') }}</strong><br>
+                    <small>Время: {{ event.get('createdAt', 'N/A') }}</small><br>
+                    <code>{{ event.get('payload', {}) }}</code>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

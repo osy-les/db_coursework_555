@@ -1,0 +1,67 @@
+erDiagram
+  APP_USERS ||--o{ HOME_MEMBERS : has
+  HOMES ||--o{ HOME_MEMBERS : contains
+  HOMES ||--o{ ROOMS : has
+  ROOMS ||--o{ DEVICES : has
+  HOMES ||--o{ AUTOMATION_RULES : has
+  HOMES ||--o{ EVENT_LOGS : has
+  DEVICES ||--o{ EVENT_LOGS : emits
+
+  APP_USERS {
+    uuid id PK
+    text email
+    text full_name
+    timestamptz created_at
+  }
+
+  HOMES {
+    uuid id PK
+    text name
+    text address
+    timestamptz created_at
+  }
+
+  HOME_MEMBERS {
+    uuid home_id FK
+    uuid user_id FK
+    home_role role
+    timestamptz added_at
+  }
+
+  ROOMS {
+    uuid id PK
+    uuid home_id FK
+    text name
+    int floor
+    timestamptz created_at
+  }
+
+  DEVICES {
+    uuid id PK
+    uuid room_id FK
+    text name
+    device_type type
+    text serial
+    jsonb state
+    timestamptz created_at
+  }
+
+  AUTOMATION_RULES {
+    uuid id PK
+    uuid home_id FK
+    text name
+    rule_status status
+    jsonb trigger
+    jsonb action
+    uuid created_by FK
+    timestamptz created_at
+  }
+
+  EVENT_LOGS {
+    bigint id PK
+    uuid home_id FK
+    uuid device_id FK
+    text event_type
+    jsonb payload
+    timestamptz created_at
+  }

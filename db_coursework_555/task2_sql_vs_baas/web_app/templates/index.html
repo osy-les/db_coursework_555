@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3 mb-4">Сравнительный анализ: SQL vs BaaS</h1>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">PostgreSQL (SQL)</h5>
+                <p class="card-text">Демонстрация работы с классической реляционной БД</p>
+                <form method="post" action="/demo/sql">
+                    <button type="submit" class="btn btn-primary">Запустить демо</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Back4app (BaaS)</h5>
+                <p class="card-text">Демонстрация работы с Backend-as-a-Service</p>
+                <form method="post" action="/demo/back4app">
+                    <button type="submit" class="btn btn-success">Запустить демо</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h5>Инструкции:</h5>
+    <ul>
+        <li><strong>SQL:</strong> Убедитесь, что PostgreSQL запущен и заполнен данными (см. README)</li>
+        <li><strong>Back4app:</strong> Настройте переменные окружения в .env файле (см. config.example.env)</li>
+    </ul>
+</div>
+{% endblock %}

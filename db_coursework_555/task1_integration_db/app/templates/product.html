@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+  <div>
+    <h1 class="h4 mb-1">{{ product.canonical_name }}</h1>
+    <div class="text-muted small">
+      Категория: {{ product.category }}
+      {% if product.brand %} • Бренд: {{ product.brand }}{% endif %}
+      {% if product.model %} • Модель: {{ product.model }}{% endif %}
+    </div>
+  </div>
+  <a class="btn btn-outline-secondary" href="/">Назад</a>
+</div>
+
+<h2 class="h6">Предложения</h2>
+<div class="table-responsive">
+<table class="table table-sm align-middle">
+  <thead>
+    <tr>
+      <th>Источник</th>
+      <th>Цена</th>
+      <th>Название в источнике</th>
+      <th>Ссылка</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for it in offers %}
+    <tr>
+      <td>{{ it.source_name }}</td>
+      <td>{{ "%.2f"|format(it.offer.price) }} ₽</td>
+      <td class="text-muted">{{ it.offer.raw_title }}</td>
+      <td><a href="{{ it.offer.source_url }}" target="_blank" rel="noopener">Открыть</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

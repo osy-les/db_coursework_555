@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: integration_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: ./app
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/integration_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - ./data:/code/data
+      - ./sql:/code/sql
+      - ./scrapers:/code/scrapers
+      - ./pipeline:/code/pipeline
+
+volumes:
+  pgdata:
