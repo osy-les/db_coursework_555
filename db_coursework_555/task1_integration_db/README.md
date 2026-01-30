@@ -14,8 +14,9 @@
 
 Источники (3 каталога):
 
-> - `--offline` — загрузка из заранее подготовленных файлов `data/*.jsonl` (по 1200 позиций на источник).
-> - `online` — заготовки парсеров на `httpx + BeautifulSoup` (нужно указать URL категории и при необходимости уточнить CSS‑селекторы).
+> - https://komp.1k.by/mobile-notebooks/
+> - https://n-katalog.ru/category/noutbuki/list
+> - https://topandroid.store/noutbuki?limit=100
 
 ## 3. Быстрый запуск (Docker, рекомендовано)
 Требования: установленный Docker Desktop.
